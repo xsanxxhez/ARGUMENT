@@ -1,4 +1,4 @@
-# BOROVY Platform
+# /ARGUMENT (BOROVY) Platform
 
 A workforce platform for rotational-shift employees with a promo code system and application management tools.
 
