@@ -1,67 +1,50 @@
-# /ARGUMENT (BOROVY) Platform
+# /ARGUMENT
 
-A workforce platform for rotational-shift employees with a promo code system and application management tools.
+**BOROVY is a workforce platform for rotational-shift hiring.**
 
-## Project Overview
+Workers discover vacancies and track applications. Managers register referrals with promo codes and follow the hiring pipeline. Administrators oversee users, vacancies, permissions and activity. The project is currently paused.
 
-BOROVY is a platform designed for rotational-shift workers looking for verified job opportunities. The platform uses a promo code system to connect workers with managers and allows all parties to track the hiring and application process.
+![BOROVY workforce platform interface](https://github.com/user-attachments/assets/50456e01-5eee-47ae-8ffe-9e61116a92d4)
 
-## User Roles
+## Engineering scope
 
-### Worker
+| Area | Implementation |
+| --- | --- |
+| Product workflows | Authentication, vacancies, applications, promo codes, and administration |
+| Roles | Worker, manager, and administrator |
+| Data model | Six relational models: users, enterprises, jobs, applications, promo codes, and promo registrations |
+| Backend | NestJS 10, TypeScript, PostgreSQL, Prisma, JWT, Swagger, and Nodemailer |
+| Frontend | Next.js 15, React 19, TypeScript, and Tailwind CSS |
 
-Workers can:
+The [Prisma schema](backend/prisma/schema.prisma) defines the relationships and application states. The [NestJS module](backend/src/app.module.ts) shows how the API is composed. Delivery also covered database migrations and deployment configuration.
 
-- Browse available rotational-shift job opportunities
-- Apply for vacancies
-- Register using a manager’s promo code
-- Track the status of submitted applications
+## Local development
 
-### Manager
+Use Node.js 22, npm, and a dedicated local PostgreSQL database. In `backend/.env`, set:
 
-Managers can:
+```dotenv
+DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/argument
+JWT_SECRET=replace-with-a-random-secret
+PORT=3001
+```
 
-- Create and manage personal promo codes
-- Invite and register workers through promo codes
-- Track worker activity and application statistics
-- Monitor the progress of workers throughout the hiring pipeline
+From the repository root:
 
-### Administrator
+```bash
+cd backend
+npm ci
+npm run prisma:generate
+npx prisma migrate deploy
+npm run start:dev
+```
 
-Administrators have full access to the platform and can:
+The API listens on [localhost:3001](http://localhost:3001). Open [Swagger](http://localhost:3001/api/docs) for the route reference. See the [frontend README](frontend/README.md) to start the web application in a second terminal.
 
-- Manage users, roles, and permissions
-- Oversee vacancies, applications, and promo codes
-- Monitor platform activity and system-level data
-- Configure and maintain the overall platform
+<details>
+<summary>More interface screenshots</summary>
 
-## Technology Stack
+![BOROVY interface screenshot 2](https://github.com/user-attachments/assets/cbef87d7-9198-4165-a77c-f6a733ff615e)
+![BOROVY interface screenshot 3](https://github.com/user-attachments/assets/54bdb493-e7ea-4af0-81cb-27e369d22c0e)
 
-### Backend
+</details>
 
-- NestJS 10
-- PostgreSQL
-- Prisma ORM
-- JWT-based authentication
-- Nodemailer
-
-### Frontend
-
-- Next.js 15
-- TypeScript
-- React 19
-- Tailwind CSS
-
-## Interface
-
-![BOROVY Platform Interface](https://github.com/user-attachments/assets/50456e01-5eee-47ae-8ffe-9e61116a92d4)
-
-![BOROVY Platform Interface](https://github.com/user-attachments/assets/cbef87d7-9198-4165-a77c-f6a733ff615e)
-
-![BOROVY Platform Interface](https://github.com/user-attachments/assets/54bdb493-e7ea-4af0-81cb-27e369d22c0e)
-
-![BOROVY Platform Interface](https://github.com/user-attachments/assets/7fc7ca64-7da8-43d4-a88a-4371b346a658)
-
-![BOROVY Platform Interface](https://github.com/user-attachments/assets/0472ab1c-8e64-4ca3-8ef0-c0c966d4e9b0)
-
-![BOROVY Platform Interface](https://github.com/user-attachments/assets/8f9daef1-6415-4883-bf03-02606bea2880)
